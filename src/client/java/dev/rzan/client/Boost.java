@@ -3,7 +3,7 @@ package dev.rzan.client;
 import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
-import net.minecraft.client.ParticleStatus;
+import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.network.chat.Component;
 
 /** Auto FPS boost (steps video settings down/up in 4 levels) + FPS cap while the window is unfocused. */
