@@ -23,7 +23,7 @@ public class RzanClient implements ClientModInitializer {
 		menuKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.rzanclient.menu", InputConstants.Type.KEYSYM, InputConstants.KEY_RSHIFT, cat));
 		freelookKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.rzanclient.freelook", InputConstants.Type.KEYSYM, InputConstants.KEY_LALT, cat));
 		moneyKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.rzanclient.money", InputConstants.Type.KEYSYM, InputConstants.KEY_J, cat));
-		moveKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.rzanclient.move", InputConstants.Type.KEYSYM, InputConstants.KEY_UNKNOWN, cat));
+		moveKey = KeyBindingHelper.registerKeyBinding(new KeyMapping("key.rzanclient.move", InputConstants.Type.KEYSYM, -1, cat));
 
 		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT, Identifier.fromNamespaceAndPath(ID, "hud"), (g, dt) -> {
 			Minecraft mc = Minecraft.getInstance();
