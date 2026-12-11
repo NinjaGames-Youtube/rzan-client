@@ -114,6 +114,15 @@ async function login(force) {
   return mc;
 }
 
+/* ---------- Java (bundled JRE 21, used unless a custom path is set) ---------- */
+function javaExe() {
+  const custom = (state.settings.java || '').trim();
+  if (custom && custom !== 'java') return custom;
+  const dir = app.isPackaged ? path.join(process.resourcesPath, 'bundled', 'jre') : path.join(__dirname, 'bundled', 'jre');
+  const exe = path.join(dir, 'bin', 'java.exe');
+  return fs.existsSync(exe) ? exe : 'java';
+}
+
 /* ---------- Launch ---------- */
 let running = false;
 async function launch(id) {
@@ -140,10 +149,10 @@ async function launch(id) {
       root: path.join(ROOT, 'shared'),
       version: { number: p.mc, type: 'release', custom },
       memory: { max: `${state.settings.ram}G`, min: '1G' },
-      javaPath: state.settings.java || 'java',
+      javaPath: javaExe(),
       overrides: { gameDirectory: instDir(p) }
     });
-    if (!proc) { running = false; throw new Error('Minecraft failed to start. Check that Java 21 is installed.'); }
+    if (!proc) { running = false; throw new Error('Minecraft failed to start. If you set a custom Java path in Settings, check it is Java 21 or newer.'); }
     send('status', 'Playing');
   } catch (e) { running = false; throw e; }
 }

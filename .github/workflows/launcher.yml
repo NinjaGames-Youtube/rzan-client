@@ -23,6 +23,14 @@ jobs:
           jar=$(ls build/libs/*.jar | grep -v -- '-sources' | head -n 1)
           echo "bundling $jar"
           cp "$jar" launcher/bundled/rzan-client.jar
+      - name: bundle Java 21 (Temurin JRE) into the launcher
+        run: |
+          curl -fL --retry 5 -o jre.zip "https://api.adoptium.net/v3/binary/latest/21/ga/windows/x64/jre/hotspot/normal/eclipse"
+          7z x jre.zip -ojre-tmp -y > /dev/null
+          mkdir -p launcher/bundled/jre
+          cp -r jre-tmp/*/. launcher/bundled/jre/
+          ls launcher/bundled/jre/bin | head -5
+          test -f launcher/bundled/jre/bin/java.exe
       - uses: actions/setup-node@v4
         with:
           node-version: '20'

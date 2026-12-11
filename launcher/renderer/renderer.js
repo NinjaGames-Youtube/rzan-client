@@ -105,7 +105,7 @@ window.api.on('user', setUser);
 (async () => {
   S = await call('state');
   setUser(S.user);
-  $('#sRam').value = S.settings.ram; $('#sJava').value = S.settings.java;
+  $('#sRam').value = S.settings.ram; $('#sJava').value = (S.settings.java && S.settings.java !== 'java') ? S.settings.java : '';
   try { versions = await call('versions'); } catch { versions = ['1.21.11']; }
   const sel = $('#pVersion'); versions.forEach((v) => { const o = document.createElement('option'); o.value = v; o.textContent = v; sel.appendChild(o); });
   renderProfiles(); renderMods();
