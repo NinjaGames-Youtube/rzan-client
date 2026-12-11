@@ -1,0 +1,7 @@
+{
+	"required": false,
+	"package": "dev.rzan.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": ["SkyIntMixin", "SkyVecMixin"],
+	"injectors": { "defaultRequire": 0 }
+}
